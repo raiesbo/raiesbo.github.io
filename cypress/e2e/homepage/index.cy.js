@@ -11,6 +11,11 @@ describe('picture side', () => {
     it('has a single h1 with the name', () => {
         cy.get('h1').should('have.length', 1).and('have.text', 'Raimon Espasa Bou')
     })
+    it('offers the CV as a PDF download', () => {
+        cy.get('#contact-links a[download]')
+            .should('have.attr', 'href', './raimon-espasa-bou-cv.pdf')
+            .and('have.attr', 'aria-label', 'Download CV (PDF)')
+    })
     it('has a job title', () => {
         cy.get('#title').invoke('text').should('not.be.empty')
     })

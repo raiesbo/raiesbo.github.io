@@ -22,6 +22,12 @@ const messages = {
                 name: "Portfolio",
                 url: "https://raiesbo.dev/",
                 icon: "home"
+            },
+            {
+                // Generated from this page at build time by scripts/print-pdf.mjs
+                name: "Download CV (PDF)",
+                url: "./raimon-espasa-bou-cv.pdf",
+                icon: "file-pdf"
             }
         ]
     },

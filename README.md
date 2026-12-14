@@ -1,18 +1,29 @@
 # raiesbo.github.io
-GitHub Pages
 
-### Technologies:
-- HTML
-- CSS
-- JS
+**My CV as a web page: zero JavaScript, prints to a clean PDF.**
 
-### Interesting details:
-- CSS animations
-- CSS pseudo-class
-- Linear gradient background with image
-- Vite moduls bundler
+[![CI/CD](https://github.com/raiesbo/raiesbo.github.io/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/raiesbo/raiesbo.github.io/actions/workflows/ci-cd.yml)
+[![Live](https://img.shields.io/badge/live-raiesbo.github.io-1f6bb8)](https://raiesbo.github.io/)
 
-### Editing the CV
-- All content lives in `src/config/messages.js`.
-- At build time (and on every dev-server request) the `prerender-cv` plugin in `vite.config.js` renders it with `src/render/renderCv.js` into the `<!--cv:...-->` placeholders of `index.html`, so the served HTML contains the whole CV and needs no JavaScript.
-- "Print → Save as PDF" uses the print stylesheet at the end of `src/css/styles.css` and produces an A4 CV.
+- **One data file.** Everything on the page comes from `src/config/messages.js`.
+- **Rendered at build time.** A small Vite plugin writes the CV straight into the HTML, so search engines and link previews see all of it.
+- **PDF included.** Every build prints the page to a two-page A4 PDF with headless Chrome, one click to download.
+- **Accessible.** WCAG AA contrast, visible keyboard focus, respects *reduce motion*.
+
+## Run it
+
+```sh
+nvm use        # Node from .nvmrc
+npm install
+npm run dev    # http://127.0.0.1:3001
+```
+
+`npm run build` · `npm run lint` · `npm run cypress:run`
+
+## How it works
+
+```
+messages.js ──► render/renderCv.js ──► <!--cv:…--> placeholders in index.html
+```
+
+Every push to `main` is built, tested with Cypress and deployed to GitHub Pages.

@@ -27,7 +27,13 @@ const withBold = (text) => escapeHtml(text)
     .map((part, i) => (i % 2 ? `<strong class="bold">${part}</strong>` : part))
     .join("");
 
+const isLocalFile = (url) => url.startsWith("./");
+
 export const renderContactLinks = (links) => links.map(({ name, url, icon }) => {
+    // A file from this site (the PDF CV): download it, and leave it out of the printed CV itself.
+    if (isLocalFile(url)) {
+        return `<li class="no-print"><a href="${escapeHtml(url)}" download title="${escapeHtml(name)}" aria-label="${escapeHtml(name)}">${iconSvg(icon)}</a></li>`;
+    }
     const isMail = url.startsWith("mailto:");
     const link = isMail
         ? `<a href="${escapeHtml(url)}" title="${escapeHtml(name)}" aria-label="${escapeHtml(name)}">${iconSvg(icon)}</a>`

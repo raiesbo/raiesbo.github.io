@@ -656,6 +656,11 @@ a.btn:hover {
         display: none;
     }
 
+    /* utility: always wins over layout rules such as .contact li */
+    .no-print {
+        display: none !important;
+    }
+
     /* Header: name, title and contact details as text */
     #main-picture {
         background: none;

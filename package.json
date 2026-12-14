@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 3001",
-    "build": "vite build",
+    "build": "vite build && node scripts/print-pdf.mjs",
     "preview": "vite preview",
     "cypress:open": "cypress open",
     "cypress:run": "cypress run --browser chrome",
-    "lint": "eslint ./src",
-    "lint:fix": "eslint ./src --fix"
+    "lint": "eslint --ext .js,.mjs ./src ./scripts vite.config.js",
+    "lint:fix": "eslint --ext .js,.mjs ./src ./scripts vite.config.js --fix"
   },
   "repository": {
     "type": "git",

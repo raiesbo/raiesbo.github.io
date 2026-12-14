@@ -1,10 +1,11 @@
-import { faEnvelope } from "@fortawesome/free-regular-svg-icons";
+import { faEnvelope, faFilePdf } from "@fortawesome/free-regular-svg-icons";
 import { faGithubAlt, faLinkedinIn, faSquareGithub } from "@fortawesome/free-brands-svg-icons";
 import { faHouse, faSquareUpRight } from "@fortawesome/free-solid-svg-icons";
 
 // Only the icons the CV uses. They are written into the HTML at build time, so no icon code ships to the browser.
 const icons = {
     "envelope": faEnvelope,
+    "file-pdf": faFilePdf,
     "linkedin": faLinkedinIn,
     "github": faGithubAlt,
     "github-square": faSquareGithub,
