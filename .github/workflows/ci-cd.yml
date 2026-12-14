@@ -1,4 +1,4 @@
-name: Node.js CI/CD Workflow
+name: CI/CD
 
 on:
   push:
@@ -9,77 +9,57 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "pages-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-node@v3
-      with:
-        node-version: 16
-    - name: Cache dependencies
-      uses: actions/cache@v3
-      with:
-        path: ~/.npm
-        key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
-    - name: Install dependencies
-      run: npm ci
-    - name: Linter
-      run: npm run lint
-    - name: Cypress
-      uses: cypress-io/github-action@v5
-      with:
-        browser: chrome
-        start: npm run dev
-        wait-on: 'http://localhost:3001'
-
   build:
-    needs: test
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-node@v3
-      with:
-        node-version: 16
-    - name: Cache dependencies
-      uses: actions/cache@v3
-      with:
-        path: ~/.npm
-        key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
-    - name: Install dependencies
-      run: npm ci
-    - name: Build
-      run: npm run build
-    - name: Upload Build
-      uses: actions/upload-artifact@v3
-      with:
-        name: build-project
-        path: dist
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Installs dependencies (and caches the Cypress binary), builds the site,
+      # then runs the E2E tests against the production build, not the dev server.
+      - name: Install, build and test
+        uses: cypress-io/github-action@v7
+        with:
+          browser: chrome
+          build: npm run build
+          start: npx vite preview --port 3001 --host 127.0.0.1 --strictPort
+          # 127.0.0.1, not localhost: localhost can resolve to IPv6 (::1) while
+          # the server listens on IPv4, which made wait-on fail before.
+          wait-on: http://127.0.0.1:3001
+          wait-on-timeout: 60
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Upload site for GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build
+    # Pull requests are built and tested, never deployed.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Download Build
-        uses: actions/download-artifact@v3
-        with:
-          name: build-project
-      - name: Setup Pages
-        uses: actions/configure-pages@v2
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
-        with:
-          path: '.'
+      - uses: actions/configure-pages@v6
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v5

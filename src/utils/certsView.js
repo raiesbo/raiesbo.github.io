@@ -6,11 +6,11 @@ export default function certsView (arr, parentElement) {
         li.classList.add("cert");
 
         const header = document.createElement("header");
-        const h4 = document.createElement("h4");
-        h4.classList.add("cert-name");
-        h4.textContent = cert.title;
+        const h3 = document.createElement("h3");
+        h3.classList.add("cert-name");
+        h3.textContent = cert.title;
 
-        header.appendChild(h4);
+        header.appendChild(h3);
 
         const p = document.createElement("p");
         const spanAcademy = document.createElement("span");

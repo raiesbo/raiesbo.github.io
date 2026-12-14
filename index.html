@@ -3,31 +3,66 @@
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>CV | Raimon Espasa</title>
-  <meta name="author" content="Raimon Espasa Bou">
-  <meta name="description" content="Curriculum Vitae">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
-    integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+  <title>Raimon Espasa Bou | Full-Stack Engineer in Berlin | CV</title>
+  <meta name="author" content="Raimon Espasa Bou">
+  <meta name="description"
+    content="CV of Raimon Espasa Bou, a Berlin-based full-stack engineer working with TypeScript, React, Next.js, Go and Google Cloud. Experience, projects, education and certifications.">
+  <meta name="theme-color" content="#062a4b">
+  <link rel="canonical" href="https://raiesbo.github.io/">
+
+  <!-- Social previews -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://raiesbo.github.io/">
+  <meta property="og:title" content="Raimon Espasa Bou | Full-Stack Engineer">
+  <meta property="og:description"
+    content="Berlin-based full-stack engineer: React and Next.js front ends, TypeScript and Go services, Google Cloud infrastructure.">
+  <meta property="og:image" content="https://raiesbo.github.io/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Raimon Espasa Bou's CV">
+  <meta property="profile:first_name" content="Raimon">
+  <meta property="profile:last_name" content="Espasa Bou">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/x-icon" href="./src/img/favicon.ico">
-  <!-- <link rel="manifest" href="/manifest.json"> -->
+  <link rel="preload" as="image" href="./src/img/hero.jpg" fetchpriority="high">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Raimon Espasa Bou",
+        "alternateName": "raiesbo",
+        "jobTitle": "Full-Stack Engineer",
+        "worksFor": { "@type": "Organization", "name": "ServiceHero" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE" },
+        "url": "https://raiesbo.dev/",
+        "sameAs": [
+          "https://github.com/raiesbo",
+          "https://www.linkedin.com/in/raiesbo/",
+          "https://raiesbo.dev/"
+        ],
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Open University of Catalonia" },
+          { "@type": "CollegeOrUniversity", "name": "Polytechnic University of Valencia" },
+          { "@type": "CollegeOrUniversity", "name": "Warsaw University of Technology" }
+        ],
+        "knowsAbout": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Go", "Google Cloud", "Terraform", "Docker"],
+        "knowsLanguage": ["es", "ca", "en", "de"]
+      }
+    }
+  </script>
 </head>
 
 <body>
-  <div id="app"></div>
-  <header></header>
-
   <main>
     <article id="main-picture">
       <header id="main-header">
         <h1 id="name"></h1>
-        <h2 id="title"></h2>
+        <p id="title"></p>
         <ul class="contact" id="contact-links"></ul>
       </header>
     </article>
@@ -35,14 +70,14 @@
     <article id="main-info">
       <section class="description sub-section">
         <header class="section-header">
-          <h3 class="section-title">Profile</h3>
+          <h2 class="section-title">Profile</h2>
         </header>
         <div class="section-body" id="profile"></div>
       </section>
 
       <section class="skills sub-section">
         <header class="section-header">
-          <h3 class="section-title">Skills</h3>
+          <h2 class="section-title">Skills</h2>
         </header>
         <div class="section-body">
           <ul id="skills"></ul>
@@ -51,7 +86,7 @@
 
       <section class="experience sub-section">
         <header class="section-header">
-          <h3 class="section-title">Experience</h3>
+          <h2 class="section-title">Experience</h2>
         </header>
         <div class="section-body">
           <ul id="experience"></ul>
@@ -60,7 +95,7 @@
 
       <section class="projects sub-section">
         <header class="section-header">
-          <h3 class="section-title">Projects</h3>
+          <h2 class="section-title">Projects</h2>
         </header>
         <div class="section-body">
           <ul id="projects"></ul>
@@ -69,17 +104,16 @@
 
       <section class="education sub-section">
         <header class="section-header">
-          <h3 class="section-title">Education</h3>
+          <h2 class="section-title">Education</h2>
         </header>
         <div class="section-body">
-          <ul id="education">
-          </ul>
+          <ul id="education"></ul>
         </div>
       </section>
 
       <section class="certs sub-section">
         <header class="section-header">
-          <h3 class="section-title">Certifications</h3>
+          <h2 class="section-title">Certifications</h2>
         </header>
         <div class="section-body">
           <ul id="certs"></ul>
@@ -88,7 +122,7 @@
 
       <section class="languages sub-section">
         <header class="section-header">
-          <h3 class="section-title">Languages</h3>
+          <h2 class="section-title">Languages</h2>
         </header>
         <div class="section-body">
           <ul id="languages"></ul>

@@ -6,22 +6,22 @@ const messages = {
             {
                 name: "Email",
                 url: "mailto:raiesbo@gmail.com",
-                icon: "far fa-envelope"
+                icon: "envelope"
             },
             {
                 name: "LinkedIn",
                 url: "https://www.linkedin.com/in/raiesbo/",
-                icon: "fab fa-linkedin-in"
+                icon: "linkedin"
             },
             {
                 name: "GitHub",
                 url: "https://github.com/raiesbo",
-                icon: "fab fa-github-alt"
+                icon: "github"
             },
             {
                 name: "Portfolio",
                 url: "https://raiesbo.dev/",
-                icon: "fas fa-home"
+                icon: "home"
             }
         ]
     },
@@ -61,10 +61,6 @@ const messages = {
                 links: {
                     repo: "https://github.com/raiesbo/lift-log",
                     website: "https://lift.raiesbo.dev/"
-                },
-                icons: {
-                    repo: "fab fa-github-square fa-lg",
-                    website: "fas fa-external-link-square-alt fa-lg"
                 }
             },
             {
@@ -74,10 +70,6 @@ const messages = {
                 links: {
                     repo: null,
                     website: null
-                },
-                icons: {
-                    repo: "fab fa-github-square fa-lg",
-                    website: "fas fa-external-link-square-alt fa-lg"
                 }
             },
             {
@@ -87,10 +79,6 @@ const messages = {
                 links: {
                     repo: "https://github.com/raiesbo/food-tracker",
                     website: "https://food-tracker-tfm.vercel.app/"
-                },
-                icons: {
-                    repo: "fab fa-github-square fa-lg",
-                    website: "fas fa-external-link-square-alt fa-lg"
                 }
             }
         ],

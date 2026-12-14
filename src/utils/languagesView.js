@@ -3,15 +3,15 @@ export default function languagesView (arr, parentElement) {
         const lang = arr[i];
         const li = document.createElement("li");
 
-        const h4 = document.createElement("h4");
-        h4.classList.add("language");
-        h4.textContent = lang.language;
+        const h3 = document.createElement("h3");
+        h3.classList.add("language");
+        h3.textContent = lang.language;
 
         const span = document.createElement("span");
         span.classList.add("language-level");
         span.textContent = lang.level;
 
-        li.append(h4, span);
+        li.append(h3, span);
         parentElement.appendChild(li);
     }
 }

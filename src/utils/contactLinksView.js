@@ -1,25 +1,24 @@
+import createIcon from "./icons.js";
+
 export default function contactLinksView (arr, parentElement) {
-    for(let j = 0; j < arr.length; j++) {
-        const {name, url, icon} = arr[j]
+    for (let j = 0; j < arr.length; j++) {
+        const { name, url, icon } = arr[j];
 
-        // creating element
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        const i = document.createElement('i');
+        const li = document.createElement("li");
+        const a = document.createElement("a");
 
-        // anchor settings
-        a.setAttribute("target", "_blank");
-        a.setAttribute("rel", "noreferrer");
         a.setAttribute("href", url);
-
-        // i settings
-        i.setAttribute("title", name);
-        const classesList = icon.split(" ");
-        for (let x = 0; x <= classesList.length; x++) {
-            i.classList.add(classesList[x])
+        a.setAttribute("title", name);
+        // mailto links open the mail client, not a new tab
+        if (url.startsWith("mailto:")) {
+            a.setAttribute("aria-label", name);
+        } else {
+            a.setAttribute("target", "_blank");
+            a.setAttribute("rel", "noreferrer");
+            a.setAttribute("aria-label", `${name} (opens in a new tab)`);
         }
 
-        a.appendChild(i);
+        a.appendChild(createIcon(icon));
         li.appendChild(a);
         parentElement.appendChild(li);
     }

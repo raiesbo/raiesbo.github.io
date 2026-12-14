@@ -15,7 +15,7 @@
 body {
     height: 100vh;
     line-height: 1.5;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat Variable', 'Montserrat', sans-serif;
 }
 
 /* ////////////// */
@@ -35,7 +35,7 @@ main {
 
 #main-picture {
     background-color: black;
-    background-image: linear-gradient(to left, rgba(76, 158, 235, 0.8), rgba(6, 42, 75, 0.8)), url("../img/self_low.jpg");
+    background-image: linear-gradient(to left, rgba(76, 158, 235, 0.8), rgba(6, 42, 75, 0.8)), url("../img/hero.jpg");
     background-position: top;
     background-size: cover;
     width: 50%;
@@ -99,15 +99,15 @@ main {
     font-weight: 700;
     margin-bottom: 5px;
     animation: popInLeft 1s ease-out;
-    animation-delay: 600ms;
+    animation-delay: 150ms;
     animation-fill-mode: backwards;
 }
 
-#main-header h2 {
+#title {
     font-weight: 700;
     letter-spacing: 1px;
     animation: popInRight 1s ease-out;
-    animation-delay: 600ms;
+    animation-delay: 150ms;
     animation-fill-mode: backwards;
     font-size: 1rem;
 }
@@ -123,7 +123,7 @@ main {
     /* margin-bottom: 20px; */
     margin-top: 20px;
     animation: popIn 1s ease-out;
-    animation-delay: 600ms;
+    animation-delay: 150ms;
     animation-fill-mode: backwards;
 }
 
@@ -135,6 +135,19 @@ main {
 
 li {
     list-style: none;
+}
+
+/* Inline SVG icons (see src/utils/icons.js) */
+.icon {
+    height: 1em;
+    width: auto;
+    overflow: visible;
+    vertical-align: -0.125em;
+}
+
+.icon--lg {
+    height: 1.333em;
+    vertical-align: -0.25em;
 }
 
 .contact a:hover {
@@ -165,10 +178,6 @@ li {
 @media screen and (max-width: 600px) {
     #main-header h1 {
         font-size: 5vw;
-    }
-
-    #main-header p {
-        font-size: 3.5vw;
     }
 }
 
@@ -207,6 +216,11 @@ li {
 
 .section-body {
     font-size: 0.85rem;
+}
+
+/* Item headings (job, project, school...) keep the size they had as h4 */
+.section-body h3 {
+    font-size: 1em;
 }
 
 .section-body ul {
@@ -507,5 +521,15 @@ a.btn:hover {
 
     100% {
         opacity: 1;
+    }
+}
+
+/* Respect the system "reduce motion" setting; !important also overrides the inline delays set in animation.js */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

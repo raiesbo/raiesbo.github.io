@@ -8,11 +8,11 @@ export default function experienceView (arr, parentElement) {
         li.classList.add("job");
 
         const header = document.createElement("header");
-        const h4 = document.createElement("h4");
-        h4.classList.add("job__title");
-        h4.textContent = job.position;
+        const h3 = document.createElement("h3");
+        h3.classList.add("job__title");
+        h3.textContent = job.position;
 
-        header.appendChild(h4)
+        header.appendChild(h3)
 
         // specs
         const p = document.createElement("p");
