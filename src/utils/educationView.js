@@ -12,6 +12,13 @@ export default function educationView (arr, parentElement) {
 
         header.appendChild(h4)
 
+        if (edu.extraInfo) {
+            const spanExtra = document.createElement("span");
+            spanExtra.classList.add("extra");
+            spanExtra.textContent = edu.extraInfo;
+            header.appendChild(spanExtra);
+        }
+
         const p = document.createElement("p");
         p.classList.add("edu__info");
         

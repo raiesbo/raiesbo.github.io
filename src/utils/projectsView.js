@@ -18,9 +18,9 @@ export default function projectsView(arr, parentElement) {
         // Git anchot
         const aGit = document.createElement("a");
         aGit.setAttribute("href", project.links.repo);
-        aGit.setAttribute("target", "_blanck");
+        aGit.setAttribute("target", "_blank");
         aGit.setAttribute("rel", "noreferrer");
-        aGit.setAttribute("aria-label", `${project.name}-github`);
+        aGit.setAttribute("aria-label", `${project.title}-github`);
         const iGit = document.createElement("i");
         addClassList(iGit, project.icons.repo)
         aGit.appendChild(iGit);
@@ -28,14 +28,15 @@ export default function projectsView(arr, parentElement) {
         // Web anchot
         const aWeb = document.createElement("a");
         aWeb.setAttribute("href", project.links.website);
-        aWeb.setAttribute("target", "_blanck");
+        aWeb.setAttribute("target", "_blank");
         aWeb.setAttribute("rel", "noreferrer");
-        aWeb.setAttribute("aria-label", `${project.name}-url`);
+        aWeb.setAttribute("aria-label", `${project.title}-url`);
         const iWeb = document.createElement("i");
         addClassList(iWeb, project.icons.website);
         aWeb.appendChild(iWeb);
 
-        spanLinks.append(aGit, aWeb);
+        if (project.links.repo) spanLinks.append(aGit);
+        if (project.links.website) spanLinks.append(aWeb);
         header.append(h4, spanLinks)
 
         // Tech list
@@ -55,7 +56,7 @@ export default function projectsView(arr, parentElement) {
     }
 
     // CTA
-    const btn = '<a class="btn" href="https://raiesbo.com/" target="_blank">VISIT THE PORTFOLIO</a>';
+    const btn = '<a class="btn" href="https://raiesbo.dev/" target="_blank">VISIT THE PORTFOLIO</a>';
     const btnLi = document.createElement("li")
     btnLi.innerHTML += btn;
     parentElement.append(btnLi);

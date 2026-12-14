@@ -1,22 +1,12 @@
 const messages = {
     header: {
         name: "Raimon Espasa Bou",
-        title: "Berlin based Full-Stack Web Developer",
+        title: "Berlin-based Full-Stack Engineer",
         links: [
             {
                 name: "Email",
                 url: "mailto:raiesbo@gmail.com",
                 icon: "far fa-envelope"
-            },
-            {
-                name: "CodePen",
-                url: "https://codepen.io/raiesbo",
-                icon: "fab fa-codepen"
-            },
-            {
-                name: "FreeCodeCamp",
-                url: "https://www.freecodecamp.org/raiesbo",
-                icon: "fab fa-free-code-camp"
             },
             {
                 name: "LinkedIn",
@@ -30,68 +20,73 @@ const messages = {
             },
             {
                 name: "Portfolio",
-                url: "https://raiesbo.com/",
+                url: "https://raiesbo.dev/",
                 icon: "fas fa-home"
             }
         ]
     },
     sections: {
         profile: [
-            "I am a Berlin-based **Full Stack developer** driven by design and specialized in **Front-End**, although I also enjoy working on the server side, and I am willing to learn any technology in order to get the desired results.",
-            "Passionate about the details, I enjoy writing well-written and efficient code that translates into attractive and functional interfaces with modern frameworks. My 5-year experience as an architect has taught me not only the design and project development principles but also team work, collective ownership, empathy and constant learning mindset."
+            "I am a Berlin-based **Full-Stack Engineer** building products end to end, from the interface to the **cloud** it runs on: **React and Next.js** front ends, **TypeScript and Go** services, and the **Google Cloud** infrastructure underneath.",
+            "Lately much of my work sits on the platform side: **reducing cloud costs** and reshaping infrastructure so it is simpler to run and cheaper to scale, with Docker, Terraform, CI/CD pipelines and production monitoring.",
+            "Before software I worked as an **architect** for five years, and it still shapes how I work: design the structure before the details, make trade-offs visible, and treat a project as something the whole team owns. I am currently studying for a **bachelor's in computer science** alongside work."
         ],
         skills: [
             {
                 label: "Languages",
-                content: "JavaScript, TypeScript, HTML, CSS, PHP, Python"
+                content: "TypeScript, JavaScript, Go, Python, SQL, HTML & CSS"
             },
             {
-                label: "Libraries & Frameworks",
-                content: "ReactJS, Next.js, Node.js, Sass, Jest, Cypress, Playwright, D3js"
+                label: "Frameworks & Libraries",
+                content: "React, Next.js, Node.js, Express, Jest, Cypress, Playwright, D3.js"
             },
             {
-                label: "Tools",
-                content: "Git (GitHub & GitLab), GCP, MongoDB, PostgreSQL, Netlify, Vercel, Firebase, Postman, GCP, Hubspot, Auth0, Jira/Confluence"
+                label: "Cloud & Data",
+                content: "Google Cloud (Cloud Run, Cloud Functions), serverless, PostgreSQL, MongoDB, Firestore, cost optimization"
+            },
+            {
+                label: "Delivery & Tools",
+                content: "Docker, Terraform, CI/CD (GitHub Actions), monitoring & observability, Git (GitHub & GitLab), Auth0, Jira/Confluence"
             },
             {
                 label: "Design",
-                content: "Photoshop, Figma. Illustrator, InDesign"
+                content: "Figma"
             }
         ],
         projects: [
             {
+                title: "Lift Log",
+                technologies: "React, TypeScript, PWA, IndexedDB, Go, Firestore, Cloud Run",
+                description: "Offline-first progressive web app to log sets, plan routines and follow progress through personal records, an estimated one-rep max and a training calendar. Data lives on the device in IndexedDB; an optional, invite-only Go service on Cloud Run keeps a lifter's devices in sync.",
+                links: {
+                    repo: "https://github.com/raiesbo/lift-log",
+                    website: "https://lift.raiesbo.dev/"
+                },
+                icons: {
+                    repo: "fab fa-github-square fa-lg",
+                    website: "fas fa-external-link-square-alt fa-lg"
+                }
+            },
+            {
+                title: "JAMS",
+                technologies: "React, TypeScript, Go, Python, PostgreSQL, LLM, Docker",
+                description: "Job application management system: paste a job offer from anywhere, an LLM-backed Python service extracts its details and a Go API stores it in PostgreSQL, de-duplicated against what is already tracked. Includes stage history, reminders and an iCal feed for interviews and deadlines.",
+                links: {
+                    repo: null,
+                    website: null
+                },
+                icons: {
+                    repo: "fab fa-github-square fa-lg",
+                    website: "fas fa-external-link-square-alt fa-lg"
+                }
+            },
+            {
                 title: "Food Tracker",
                 technologies: "Next.js, TypeScript, Sass, Prisma, Auth0, PostgreSQL",
-                description: "Platform that seeks to increase the visibility of food trucks from any city and expose its quality and diversity while creating interactions with the users.It also provides additional value to the service providers by including features such as the possibility of creating orders.",
+                description: "Master's thesis project. Platform that increases the visibility of a city's food trucks and showcases their quality and diversity, with user interactions and order management for the service providers.",
                 links: {
-                    repo: "hhttps://github.com/raiesbo/food-tracker",
+                    repo: "https://github.com/raiesbo/food-tracker",
                     website: "https://food-tracker-tfm.vercel.app/"
-                },
-                icons: {
-                    repo: "fab fa-github-square fa-lg",
-                    website: "fas fa-external-link-square-alt fa-lg"
-                }
-            },
-            {
-                title: "raiesbo.com",
-                technologies: "React, Sass",
-                description: "Online web portfolio where to describe some professional skills, experience, background, progress and showcase featured projects in the software development, web application and websites context.",
-                links: {
-                    repo: "https://github.com/raiesbo/devPortfolio",
-                    website: "https://raiesbo.com/"
-                },
-                icons: {
-                    repo: "fab fa-github-square fa-lg",
-                    website: "fas fa-external-link-square-alt fa-lg"
-                }
-            },
-            {
-                title: "octocat Profiler",
-                technologies: "React, CSS, Node, Express, GitHub API, D3.js.",
-                description: "Improved version of the octocat Profiler v1. In this new version, the application counts with server end points to fetch and process the data from the GitHub API and be more efficient. Also includes new graphs in D3.js.",
-                links: {
-                    repo: "https://github.com/raiesbo/octocatProfile_v2",
-                    website: "https://octocat.raiesbo.com/"
                 },
                 icons: {
                     repo: "fab fa-github-square fa-lg",
@@ -101,7 +96,13 @@ const messages = {
         ],
         education: [
             {
-                title: "Master’s Degree in Web Apps and Websites Development",
+                title: "Bachelor's Degree in Computer Science",
+                university: "Open University of Catalonia",
+                date: "In progress",
+                extraInfo: null
+            },
+            {
+                title: "Master's Degree in Web Apps and Websites Development",
                 university: "Open University of Catalonia",
                 date: "2021 - 2023",
                 extraInfo: null
@@ -114,7 +115,7 @@ const messages = {
             },
             {
                 title: "Architecture",
-                university: "Technical University of Valencia",
+                university: "Polytechnic University of Valencia",
                 date: "2010 - 2016",
                 extraInfo: null
             }
@@ -126,9 +127,10 @@ const messages = {
                 place: "Berlin, Germany",
                 date: "08.2022 - present",
                 tasks: [
-                    "Next.js/TypeScript Service providers platform development to manage their accepted deals.",
-                    "Frontend and Backend integration with Hubspot services and database.",
-                    "CI/CD management with GitHub actions and Google Cloud Platform.",
+                    "Full-stack product development: React/Next.js interfaces and TypeScript and Go services, including integrations with HubSpot.",
+                    "Reduced cloud costs and reshaped the Google Cloud infrastructure (Cloud Run, Cloud Functions, managed SQL and NoSQL) to be simpler to run and cheaper to scale.",
+                    "Infrastructure as code with Terraform; containerized delivery with Docker and CI/CD pipelines on GitHub Actions.",
+                    "Production monitoring and alerting."
                 ]
             },
             {
@@ -137,9 +139,9 @@ const messages = {
                 place: "Berlin, Germany",
                 date: "08.2021 - 07.2022",
                 tasks: [
-                    "Next.js aplication developement for multiple voucher white-labels and portals.",
-                    "Unit, E2E, Regression testing implementation using Cypress and Jest.",
-                    "Web optimization for better performance in Lighthouse."
+                    "Next.js application development for multiple voucher white-labels and portals.",
+                    "Unit, E2E and regression testing with Cypress and Jest.",
+                    "Web performance optimization, measured with Lighthouse."
                 ]
             },
             {
@@ -148,9 +150,9 @@ const messages = {
                 place: "Berlin, Germany",
                 date: "04.2017 - 07.2021",
                 tasks: [
-                    "Teamwork in an international and multidisciplinary environment with flat team hierarchie and collective ownership of the projects.",
-                    "Workflow in architecture competitions similar to agile methodology.",
-                    "Website management with tasks such as updating the project or writing and publishing articles."
+                    "Teamwork in an international, multidisciplinary environment with a flat hierarchy and collective ownership of projects.",
+                    "Architecture competition workflow similar to agile methodology.",
+                    "Website management: updating projects and writing and publishing articles."
                 ]
             },
             {
@@ -159,8 +161,8 @@ const messages = {
                 place: "Warsaw, Poland",
                 date: "10.2016 - 03.2017",
                 tasks: [
-                    "Frequent business trips to visit construction sites in different countries of the European Union.",
-                    "Permanent contact with contractors and disciplines coordination."
+                    "Frequent business trips to construction sites in different countries of the European Union.",
+                    "Ongoing contact with contractors and coordination between disciplines."
                 ]
             },
             {
@@ -169,25 +171,25 @@ const messages = {
                 place: "Valencia, Spain",
                 date: "09.2015 - 07.2016",
                 tasks: [
-                    "3d modelling and rendering with Rhino 3d, vray and video-renderings with Lumion."
+                    "3D modelling and rendering with Rhino 3D and V-Ray, and video renderings with Lumion."
                 ]
             }
         ],
         certs: [
             {
-                title: "Responsive Web Design",
-                school: "FreeCodeCamp",
-                date: 2021
+                title: "Cloud Digital Leader",
+                school: "Google Cloud",
+                date: "08.2026"
             },
             {
-                title: "APIs and Microservices",
-                school: "FreeCodeCamp",
-                date: 2021
+                title: "AWS Fundamentals: Cloud, Serverless and Operations",
+                school: "Commit Academy",
+                date: "09.2026"
             },
             {
-                title: "JavaScript Algorithms and Data Structures",
-                school: "FreeCodeCamp",
-                date: 2020
+                title: "Claude Code in Action",
+                school: "Anthropic Academy",
+                date: "08.2026"
             }
         ],
         languages: [
@@ -206,7 +208,7 @@ const messages = {
             {
                 language: "English",
                 level: "Working Proficiency"
-            },
+            }
         ]
     }
 };

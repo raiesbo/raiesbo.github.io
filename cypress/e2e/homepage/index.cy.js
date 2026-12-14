@@ -26,7 +26,7 @@ describe('information side', () => {
         ""
     })
     it('has a button and access the portfolio with it', () => {
-        cy.get('a.btn[href="https://raiesbo.com/"]').as('btn').should('exist');
+        cy.get('a.btn[href="https://raiesbo.dev/"]').as('btn').should('exist');
 
     })
     it('has a main picture', () => {
