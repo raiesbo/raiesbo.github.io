@@ -35,4 +35,26 @@ describe('information side', () => {
     it('has a button and access the portfolio with it', () => {
         cy.get('a.btn[href="https://raiesbo.dev/"]').should('exist')
     })
+    it('only scrolls the right column on desktop, not the whole page', () => {
+        cy.viewport(1440, 900)
+        cy.document().then((doc) => {
+            expect(doc.scrollingElement.scrollHeight).to.be.at.most(doc.defaultView.innerHeight)
+        })
+    })
+    it('hides print-only text on screen', () => {
+        cy.get('.print-only').first().should('not.be.visible')
+    })
+})
+
+describe('prerendered HTML', () => {
+    // cy.request reads the raw HTML without running any JavaScript, like a crawler or link preview.
+    it('serves the whole CV in the HTML itself', () => {
+        cy.request('http://127.0.0.1:3001/').its('body').then((html) => {
+            expect(html).to.include('Raimon Espasa Bou</h1>')
+            expect(html).to.include('class="job"')
+            expect(html).to.include('class="project"')
+            expect(html).to.include('class="edu"')
+            expect(html).to.not.include('<!--cv:')
+        })
+    })
 })

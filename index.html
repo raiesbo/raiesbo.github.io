@@ -26,6 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/x-icon" href="./src/img/favicon.ico">
+  <link rel="stylesheet" href="./src/css/styles.css">
   <link rel="preload" as="image" href="./src/img/hero.jpg" fetchpriority="high">
 
   <script type="application/ld+json">
@@ -61,9 +62,9 @@
   <main>
     <article id="main-picture">
       <header id="main-header">
-        <h1 id="name"></h1>
-        <p id="title"></p>
-        <ul class="contact" id="contact-links"></ul>
+        <h1 id="name"><!--cv:name--></h1>
+        <p id="title"><!--cv:title--></p>
+        <ul class="contact" id="contact-links" role="list"><!--cv:contact-links--></ul>
       </header>
     </article>
 
@@ -72,7 +73,7 @@
         <header class="section-header">
           <h2 class="section-title">Profile</h2>
         </header>
-        <div class="section-body" id="profile"></div>
+        <div class="section-body" id="profile"><!--cv:profile--></div>
       </section>
 
       <section class="skills sub-section">
@@ -80,7 +81,7 @@
           <h2 class="section-title">Skills</h2>
         </header>
         <div class="section-body">
-          <ul id="skills"></ul>
+          <ul id="skills" role="list"><!--cv:skills--></ul>
         </div>
       </section>
 
@@ -89,7 +90,7 @@
           <h2 class="section-title">Experience</h2>
         </header>
         <div class="section-body">
-          <ul id="experience"></ul>
+          <ul id="experience" role="list"><!--cv:experience--></ul>
         </div>
       </section>
 
@@ -98,7 +99,7 @@
           <h2 class="section-title">Projects</h2>
         </header>
         <div class="section-body">
-          <ul id="projects"></ul>
+          <ul id="projects" role="list"><!--cv:projects--></ul>
         </div>
       </section>
 
@@ -107,7 +108,7 @@
           <h2 class="section-title">Education</h2>
         </header>
         <div class="section-body">
-          <ul id="education"></ul>
+          <ul id="education" role="list"><!--cv:education--></ul>
         </div>
       </section>
 
@@ -116,7 +117,7 @@
           <h2 class="section-title">Certifications</h2>
         </header>
         <div class="section-body">
-          <ul id="certs"></ul>
+          <ul id="certs" role="list"><!--cv:certs--></ul>
         </div>
       </section>
 
@@ -125,12 +126,11 @@
           <h2 class="section-title">Languages</h2>
         </header>
         <div class="section-body">
-          <ul id="languages"></ul>
+          <ul id="languages" role="list"><!--cv:languages--></ul>
         </div>
       </section>
     </article>
   </main>
-  <script type="module" src="/main.js"></script>
 </body>
 
 </html>

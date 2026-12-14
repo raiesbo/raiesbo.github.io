@@ -1,9 +1,18 @@
+/* Fonts are self-hosted from npm; Vite bundles them with this stylesheet. */
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/montserrat/wght-italic';
+@import './translateClasses.css';
+
 :root {
     --main-text-color: #000000;
     --alt-text-color: #353535;
-    --alt2-text-color: #aaa;
     --special-text-color: #4e9feb;
     --white-text-color: #fff;
+    /* Accessible blues and greys on white (WCAG AA): 6.6:1, 5.1:1, 5.5:1 and 5.3:1 */
+    --accent-dark: #1a5ea6;
+    --accent-light: #2370c0;
+    --accent: #1f6bb8;
+    --icon-color: #6b6b6b;
 }
 
 * {
@@ -49,6 +58,9 @@ main {
 }
 
 #main-info {
+    /* contains absolutely positioned children (e.g. .visually-hidden) inside this scroll area,
+       otherwise they stretch the whole page and make it scroll */
+    position: relative;
     width: 50%;
     height: 100vh;
     padding: 60px;
@@ -81,6 +93,8 @@ main {
     text-align: center;
     color: var(--white-text-color);
     overflow: hidden;
+    /* keeps white text readable where the photo behind it is light */
+    text-shadow: 0 1px 6px rgba(6, 42, 75, 0.6);
 }
 
 @media screen and (max-height: 400px) {
@@ -118,7 +132,7 @@ main {
     display: flex;
     justify-content: center;
     flex-direction: row;
-    column-gap: 30px;
+    column-gap: 18px;
     width: 100%;
     /* margin-bottom: 20px; */
     margin-top: 20px;
@@ -128,6 +142,8 @@ main {
 }
 
 .contact a {
+    display: inline-flex;
+    padding: 6px;
     text-decoration: none;
     color: var(--white-text-color);
     transition: 0.2s ease;
@@ -135,6 +151,31 @@ main {
 
 li {
     list-style: none;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.contact a:focus-visible {
+    outline-color: var(--white-text-color);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.print-only {
+    display: none;
 }
 
 /* Inline SVG icons (see src/utils/icons.js) */
@@ -204,8 +245,28 @@ li {
     min-width: 150px;
 }
 
+.section-title,
+.section-body {
+    animation: popIn 400ms ease-out backwards;
+}
+
+.sub-section:nth-child(2) { --i: 1; }
+.sub-section:nth-child(3) { --i: 2; }
+.sub-section:nth-child(4) { --i: 3; }
+.sub-section:nth-child(5) { --i: 4; }
+.sub-section:nth-child(6) { --i: 5; }
+.sub-section:nth-child(7) { --i: 6; }
+
 .section-title {
-    background-image: linear-gradient(to right, rgb(61, 142, 218), rgba(76, 158, 235, 0.8));
+    animation-delay: calc(var(--i, 0) * 100ms + 300ms);
+}
+
+.section-body {
+    animation-delay: calc(var(--i, 0) * 100ms + 400ms);
+}
+
+.section-title {
+    background-image: linear-gradient(to right, var(--accent-dark), var(--accent-light));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -216,6 +277,10 @@ li {
 
 .section-body {
     font-size: 0.85rem;
+}
+
+#profile p + p {
+    margin-top: 1.5em;
 }
 
 /* Item headings (job, project, school...) keep the size they had as h4 */
@@ -282,13 +347,15 @@ li {
 }
 
 .project-links a {
+    display: inline-flex;
+    padding: 3px;
     text-decoration: none;
-    color: var(--alt2-text-color);
+    color: var(--icon-color);
     transition: 200ms ease;
 }
 
 .project-links a:hover {
-    color: var(--special-text-color);
+    color: var(--accent);
 }
 
 .project-tech {
@@ -297,14 +364,15 @@ li {
 }
 
 a.btn {
+    position: relative;
     display: block;
     text-decoration: none;
     width: 100%;
     padding: 10px;
     border-radius: 8px;
-    border: 2px solid #4e9feb;
+    border: 2px solid var(--accent);
     text-align: center;
-    color: #4e9feb;
+    color: var(--accent);
     font-weight: 700;
     margin-top: 20px;
     letter-spacing: 1px;
@@ -314,7 +382,7 @@ a.btn {
 
 a.btn:hover {
     color: white;
-    background-image: linear-gradient(to right, rgb(61, 142, 218), rgba(76, 158, 235, 0.8));
+    background-image: linear-gradient(to right, var(--accent-dark), var(--accent-light));
 }
 
 /* ///////// */
@@ -524,12 +592,148 @@ a.btn:hover {
     }
 }
 
-/* Respect the system "reduce motion" setting; !important also overrides the inline delays set in animation.js */
+/* Respect the system "reduce motion" setting */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
         animation: none !important;
         transition: none !important;
+    }
+}
+
+/* ///// */
+
+/* PRINT */
+
+/* ///// */
+
+/* "Print -> Save as PDF" gives a clean A4 CV: no photo, no animations, links written out. */
+@page {
+    size: A4;
+    margin: 14mm 16mm;
+}
+
+@media print {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        text-shadow: none !important;
+    }
+
+    html {
+        font-size: 12px;
+    }
+
+    body,
+    main,
+    #main-picture,
+    #main-info {
+        display: block;
+        width: auto;
+        height: auto;
+        padding: 0;
+        overflow: visible;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .print-only {
+        display: inline;
+    }
+
+    p.print-only {
+        display: block;
+    }
+
+    .project-links,
+    .cta {
+        display: none;
+    }
+
+    /* Header: name, title and contact details as text */
+    #main-picture {
+        background: none;
+        margin-bottom: 7mm;
+    }
+
+    #main-header {
+        margin: 0;
+        text-align: left;
+        color: var(--main-text-color);
+    }
+
+    #main-header h1 {
+        font-size: 2rem;
+        margin-bottom: 0;
+    }
+
+    #title {
+        font-size: 1.15rem;
+        color: var(--accent-dark);
+    }
+
+    .contact {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        column-gap: 6mm;
+        row-gap: 1mm;
+        margin-top: 3mm;
+    }
+
+    .contact li {
+        display: flex;
+        align-items: center;
+        column-gap: 1.5mm;
+    }
+
+    .contact a {
+        padding: 0;
+        color: var(--accent-dark);
+    }
+
+    /* Sections */
+    #main-info > .sub-section + .sub-section {
+        margin-top: 6mm;
+    }
+
+    .section-header {
+        min-width: 32mm;
+        break-after: avoid;
+    }
+
+    .section-title {
+        background: none;
+        color: var(--accent-dark);
+        -webkit-text-fill-color: var(--accent-dark);
+        margin-bottom: 0;
+    }
+
+    .section-body ul {
+        row-gap: 4mm;
+    }
+
+    .skills ul,
+    .languages ul {
+        row-gap: 2mm;
+    }
+
+    .job,
+    .project,
+    .edu,
+    .cert,
+    .skills li,
+    #profile p {
+        break-inside: avoid;
+    }
+
+    .project-urls {
+        color: var(--accent-dark);
+        font-size: 0.8rem;
     }
 }
